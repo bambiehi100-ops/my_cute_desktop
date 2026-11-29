@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,14 +17,12 @@
 --wallpaper:linear-gradient(135deg,#e8ddf5,#c9d8ed)
 }
 body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text)}
-
 .desktop{height:100vh;width:100%;padding:25px;overflow:hidden;background:var(--wallpaper);transition:background .35s;display:none}
 .desktop h1{font-family:'Patrick Hand',cursive;font-size:38px;margin:0 0 20px}
 .icons{display:grid;grid-template-columns:repeat(2,105px);gap:15px;width:230px}
 .icons button{background:transparent;border:0;padding:5px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Patrick Hand',cursive;font-size:16px;color:var(--text);cursor:pointer;border-radius:16px}
 .icons button:hover{background:var(--soft);transform:translateY(-3px)}
 .icons img{width:75px;height:75px;object-fit:contain}
-
 .window{position:absolute;top:115px;left:200px;width:360px;max-width:95vw;max-height:calc(100vh - 90px);background:var(--surface);border:1px solid white;border-radius:20px;overflow:auto;display:none;box-shadow:0 12px 35px #00000018;color:var(--text);z-index:2}
 .title-bar{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,var(--accent),var(--soft));color:var(--text);padding:13px 15px;display:flex;justify-content:space-between;align-items:center;font-family:'Patrick Hand',cursive;font-size:21px;font-weight:600;cursor:grab;user-select:none}
 .window-buttons{display:flex;gap:6px}
@@ -38,7 +35,6 @@ textarea{width:100%;min-height:150px;padding:14px;border:0;border-radius:14px;ou
 .app-button{border:0;border-radius:12px;background:var(--accent);color:white;padding:10px 15px;cursor:pointer;font-family:'DM Sans',sans-serif}
 .app-button:hover{background:var(--accent-dark)}
 .soft-button{border:0;border-radius:12px;background:var(--soft);color:var(--text);padding:10px 13px;cursor:pointer}
-
 .taskbar{position:fixed;bottom:0;left:0;width:100%;height:58px;background:var(--surface-2);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:space-between;padding:0 22px;border-top:1px solid white;z-index:10000}
 .start-button{background:var(--accent);color:white;border:0;padding:10px 24px;border-radius:20px;font-family:'Patrick Hand',cursive;font-size:19px;cursor:pointer}
 .clock{color:var(--text);font-size:13px}
@@ -46,7 +42,6 @@ textarea{width:100%;min-height:150px;padding:14px;border:0;border-radius:14px;ou
 .signout-button{border:0;border-radius:14px;padding:8px 13px;background:var(--soft);color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px}
 .start-menu{position:fixed;bottom:68px;left:15px;width:260px;padding:20px;background:var(--surface);border-radius:20px;box-shadow:0 5px 25px #0002;border:1px solid white;display:none;z-index:10001}
 .start-menu button{display:block;width:100%;padding:12px;margin-top:8px;border:0;border-radius:12px;background:var(--soft);color:var(--text);text-align:left;cursor:pointer;font-family:'Patrick Hand',cursive;font-size:17px}
-
 .setting-section{margin-bottom:22px}
 .setting-section h3{font-family:'Patrick Hand',cursive;font-size:20px}
 .choices{display:flex;flex-wrap:wrap;gap:9px}
@@ -54,7 +49,6 @@ textarea{width:100%;min-height:150px;padding:14px;border:0;border-radius:14px;ou
 .choice.active{border-color:var(--accent)}
 .swatch{width:35px;height:35px;border-radius:50%;border:3px solid white;cursor:pointer}
 .swatch.active{outline:3px solid var(--accent);outline-offset:3px}
-
 #music{width:min(900px,95vw);height:650px;max-height:calc(100vh - 85px)}
 .music-layout{display:grid;grid-template-columns:230px 1fr;height:calc(100% - 60px)}
 .music-sidebar{background:var(--surface-2);padding:15px;overflow-y:auto}
@@ -84,7 +78,6 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .lyrics-panel{margin-top:22px;padding:14px;background:var(--surface);border-radius:20px}
 .lyrics-heading{display:flex;justify-content:space-between;font-family:'Patrick Hand',cursive;font-size:23px;margin-bottom:8px}
 #lyrics{height:90px;min-height:90px;background:var(--soft)}
-
 .calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
 .calendar-header button{border:0;background:var(--soft);color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
@@ -94,13 +87,11 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .calendar-grid .selected{outline:2px solid var(--accent)}
 .calendar-grid .empty{visibility:hidden}
 .calendar-note{margin-top:15px;font-size:14px}
-
 .calculator-display{width:100%;min-height:65px;border-radius:14px;background:var(--soft);padding:15px;text-align:right;font-size:27px;overflow:hidden;margin-bottom:12px}
 .calculator-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .calculator-grid button{border:0;background:var(--soft);color:var(--text);border-radius:13px;padding:17px 5px;font-size:19px;cursor:pointer}
 .calculator-grid button.operator{background:var(--pale)}
 .calculator-grid button.equals{background:var(--accent);color:white}
-
 .todo-input-row{display:flex;gap:7px}
 .todo-input-row input{flex:1;min-width:0;border:1px solid var(--pale);background:var(--surface-2);padding:12px;border-radius:12px;outline:none}
 .todo-list{list-style:none;padding:0;margin-top:15px}
@@ -108,14 +99,12 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .todo-list li span{flex:1;overflow-wrap:anywhere}
 .todo-list li.done span{text-decoration:line-through;opacity:.55}
 .todo-list li button{border:0;background:transparent;color:var(--text);cursor:pointer;font-size:17px}
-
 .weather-search{display:flex;gap:7px}
 .weather-search input{flex:1;min-width:0;border:1px solid var(--pale);border-radius:12px;padding:11px;background:var(--surface-2);outline:none}
 .weather-result{text-align:center;padding:22px 10px;background:var(--soft);border-radius:18px;margin-top:15px}
 .weather-icon{font-size:55px}
 .weather-temp{font-size:42px;font-weight:bold}
 .empty-message{font-size:13px;color:var(--muted);text-align:center;margin:12px 0}
-
 button,.window,textarea,.start-menu,.taskbar{transition:background .3s,color .3s,border-color .3s}
 
 /* LOGIN SCREEN */
@@ -139,7 +128,12 @@ border-radius:12px;background:#faf7fd;outline:none;font-size:15px
 .auth-signup{background:#f2edf8;color:#51485e}
 #authMessage{min-height:20px;font-size:13px;margin-top:15px;color:#8974ae;overflow-wrap:anywhere}
 .auth-small{font-size:12px!important;color:#887c98!important;margin-top:18px}
-
+.auth-link{
+margin-top:12px;background:none;border:0;color:#8974ae;cursor:pointer;
+font-family:'DM Sans',sans-serif;font-size:13px;text-decoration:underline
+}
+#resetPanel{display:none}
+#resetPanel input{margin-bottom:5px}
 @media(max-width:650px){
 .music-layout{grid-template-columns:115px 1fr}
 .music-sidebar{padding:8px 5px}
@@ -176,14 +170,26 @@ border-radius:12px;background:#faf7fd;outline:none;font-size:15px
 </div>
 </form>
 
+<button class="auth-link" id="forgotButton" type="button" onclick="forgotPassword()">Forgot Password?</button>
+
+<div id="resetPanel">
+<p>Choose a new password for your account ♡</p>
+<form id="resetForm">
+<input type="password" id="newPassword" placeholder="New password" minlength="6" autocomplete="new-password" required>
+<input type="password" id="confirmPassword" placeholder="Confirm new password" minlength="6" autocomplete="new-password" required>
+<button class="auth-login" type="submit" style="width:100%;padding:13px;border:0;border-radius:12px;margin-top:15px;cursor:pointer">
+Save New Password
+</button>
+</form>
+</div>
+
 <div id="authMessage">Log in or create an account to continue ♡</div>
-<p class="auth-small">Your music library will be saved to your account.</p>
+<p class="auth-small" id="authSmall">Your music library will be saved to your account.</p>
 </div>
 </div>
 
 <div class="desktop">
 <h1>My Desktop ♡</h1>
-
 <div class="icons">
 <button onclick="openWindow('music')"><img src="music-player.png" alt="Music Player">Music Player</button>
 <button onclick="openWindow('notes')"><img src="notes.png" alt="Notes">Notes</button>
@@ -210,7 +216,6 @@ border-radius:12px;background:#faf7fd;outline:none;font-size:15px
 <div class="title-bar"><span>☁ Cloud Player ♫</span><div class="window-buttons">
 <button onclick="minimizeWindow('music')">−</button><button onclick="maximizeWindow('music')">□</button><button onclick="closeWindow('music')">×</button>
 </div></div>
-
 <div class="music-layout">
 <aside class="music-sidebar">
 <button class="sidebar-item active" onclick="showLibrary()">⌂ Your Library</button>
@@ -224,7 +229,6 @@ border-radius:12px;background:#faf7fd;outline:none;font-size:15px
 <div class="playlist-heading">Playlists <button onclick="createPlaylist()">+</button></div>
 <div id="playlistList"></div>
 </aside>
-
 <main class="music-main">
 <div class="player-top">
 <div>
@@ -250,7 +254,6 @@ border-radius:12px;background:#faf7fd;outline:none;font-size:15px
 <div class="volume-area"><span>🔊</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></div>
 </div>
 </div>
-
 <div class="lyrics-panel">
 <div class="lyrics-heading"><span>✦ Lyrics</span><span>Now Playing ♫</span></div>
 <textarea id="lyrics" placeholder="Write or paste your own lyrics here..."></textarea>
@@ -379,10 +382,31 @@ const BUCKET="music-files";
 let currentUser=null;
 let desktopStarted=false;
 
+// Detect a password recovery link before checking the saved session.
+let isPasswordRecovery=window.location.hash.includes("type=recovery");
+
 function authMessage(message,isError=false){
 const el=document.getElementById("authMessage");
 el.textContent=message;
 el.style.color=isError?"#b45c78":"#8974ae";
+}
+
+function showLoginPanel(){
+document.getElementById("authForm").style.display="block";
+document.getElementById("forgotButton").style.display="inline-block";
+document.getElementById("resetPanel").style.display="none";
+document.getElementById("authSmall").style.display="block";
+}
+
+function showResetPanel(){
+document.getElementById("authScreen").style.display="flex";
+document.querySelector(".desktop").style.display="none";
+document.querySelector(".taskbar").style.display="none";
+document.getElementById("authForm").style.display="none";
+document.getElementById("forgotButton").style.display="none";
+document.getElementById("resetPanel").style.display="block";
+document.getElementById("authSmall").style.display="none";
+authMessage("Enter and confirm your new password below ♡");
 }
 
 function showDesktop(){
@@ -415,10 +439,13 @@ document.getElementById("emptyMessage").textContent="Couldn't load your cloud mu
 }
 }
 
+// LOGIN
 document.getElementById("authForm").addEventListener("submit",async function(event){
 event.preventDefault();
+
 const email=document.getElementById("authEmail").value.trim();
 const password=document.getElementById("authPassword").value;
+
 authMessage("Logging in... ☁");
 
 const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
@@ -427,11 +454,13 @@ if(error){
 authMessage(error.message,true);
 return;
 }
+
 if(data.session){
 await startDesktop(data.user);
 }
 });
 
+// SIGN UP
 async function signUp(){
 const email=document.getElementById("authEmail").value.trim();
 const password=document.getElementById("authPassword").value;
@@ -465,39 +494,126 @@ authMessage("Account created! Check your email for a confirmation link, then com
 }
 }
 
+// FORGOT PASSWORD
+async function forgotPassword(){
+const email=document.getElementById("authEmail").value.trim();
+
+if(!email){
+authMessage("Enter your email address first.",true);
+document.getElementById("authEmail").focus();
+return;
+}
+
+authMessage("Sending password reset email... ☁");
+
+const redirectUrl=window.location.origin+window.location.pathname;
+
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+redirectTo:redirectUrl
+});
+
+if(error){
+authMessage(error.message,true);
+return;
+}
+
+authMessage("Password reset email sent! Check your inbox (and spam folder) ♡");
+}
+
+// SAVE NEW PASSWORD
+document.getElementById("resetForm").addEventListener("submit",async function(event){
+event.preventDefault();
+
+const password=document.getElementById("newPassword").value;
+const confirm=document.getElementById("confirmPassword").value;
+
+if(password.length<6){
+authMessage("Your password must be at least 6 characters.",true);
+return;
+}
+
+if(password!==confirm){
+authMessage("The passwords don't match. Try again!",true);
+return;
+}
+
+authMessage("Updating your password... ☁");
+
+const {error}=await supabaseClient.auth.updateUser({
+password:password
+});
+
+if(error){
+authMessage(error.message,true);
+return;
+}
+
+isPasswordRecovery=false;
+document.getElementById("resetForm").reset();
+
+// Sign out after changing the password so the user can log in again.
+await supabaseClient.auth.signOut();
+
+showLoginPanel();
+hideDesktop();
+authMessage("Your password has been changed! You can now log in with your new password ♡");
+});
+
+// SIGN OUT
 async function signOut(){
 const confirmed=confirm("Are you sure you want to sign out?");
 if(!confirmed)return;
 
 await supabaseClient.auth.signOut();
+
 currentUser=null;
 desktopStarted=false;
 songs=[];
 audio.pause();
 audio.removeAttribute("src");
 audio.load();
+
 hideDesktop();
+showLoginPanel();
 authMessage("You've signed out. See you again soon! ♡");
 }
 
+// AUTH STATE CHANGES
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(session&&session.user){
-startDesktop(session.user);
-}else if(event==="SIGNED_OUT"){
+if(event==="PASSWORD_RECOVERY"){
+isPasswordRecovery=true;
+showResetPanel();
+return;
+}
+
+if(event==="SIGNED_OUT"){
 currentUser=null;
 desktopStarted=false;
 songs=[];
 hideDesktop();
+return;
+}
+
+if(session&&session.user&&!isPasswordRecovery){
+startDesktop(session.user);
 }
 });
 
+// CHECK EXISTING LOGIN
 (async function checkLogin(){
+if(isPasswordRecovery){
+showResetPanel();
+return;
+}
+
 const {data,error}=await supabaseClient.auth.getSession();
+
 if(error){
 authMessage("Couldn't check your login. Please refresh.",true);
 return;
 }
-if(data.session){
+
+if(data.session&&!isPasswordRecovery){
 await startDesktop(data.session.user);
 }
 })();
@@ -514,16 +630,21 @@ function maximizeWindow(id){const win=document.getElementById(id);win.classList.
 document.querySelectorAll(".window").forEach(win=>{
 const bar=win.querySelector(".title-bar");
 let dragging=false,offsetX=0,offsetY=0;
+
 bar.addEventListener("mousedown",e=>{
 if(e.target.closest("button"))return;
-dragging=true;bringToFront(win);
-offsetX=e.clientX-win.offsetLeft;offsetY=e.clientY-win.offsetTop;
+dragging=true;
+bringToFront(win);
+offsetX=e.clientX-win.offsetLeft;
+offsetY=e.clientY-win.offsetTop;
 });
+
 document.addEventListener("mousemove",e=>{
 if(!dragging||win.classList.contains("maximized"))return;
 win.style.left=(e.clientX-offsetX)+"px";
 win.style.top=(e.clientY-offsetY)+"px";
 });
+
 document.addEventListener("mouseup",()=>dragging=false);
 });
 
@@ -551,6 +672,7 @@ blue:"linear-gradient(135deg,#c8e5f5,#e4f0fa)",
 pink:"linear-gradient(135deg,#f8dce7,#f2cbd9)",
 sage:"linear-gradient(135deg,#dce8d9,#b9cdb8)"
 };
+
 function wallpaper(type,button){
 document.documentElement.style.setProperty("--wallpaper",backgrounds[type]);
 localStorage.setItem("wallpaper",type);
@@ -565,6 +687,7 @@ const themes={
 "#d89eae":{accent:"#d89eae",dark:"#bd7e93",soft:"#fceef2",pale:"#f8dce7",surface:"#fff",surface2:"#fff8fa",text:"#805264",muted:"#ad8190"},
 "#92aa91":{accent:"#92aa91",dark:"#718c70",soft:"#eff5ed",pale:"#dce8d9",surface:"#fff",surface2:"#f8fbf6",text:"#4d654d",muted:"#819581"}
 };
+
 function applyTheme(color){
 const t=themes[color]||themes["#a995c9"],root=document.documentElement;
 root.style.setProperty("--accent",t.accent);
@@ -576,16 +699,21 @@ root.style.setProperty("--surface-2",t.surface2);
 root.style.setProperty("--text",t.text);
 root.style.setProperty("--muted",t.muted);
 }
+
 function theme(color,button){
-applyTheme(color);localStorage.setItem("theme",color);
+applyTheme(color);
+localStorage.setItem("theme",color);
 document.querySelectorAll(".swatch").forEach(btn=>btn.classList.remove("active"));
 if(button)button.classList.add("active");
 }
+
 function loadPreferences(){
 const savedWallpaper=localStorage.getItem("wallpaper")||"lavender";
 document.documentElement.style.setProperty("--wallpaper",backgrounds[savedWallpaper]||backgrounds.lavender);
+
 const names=["lavender","blue","pink","sage"];
 document.querySelectorAll(".setting-section:first-child .choice").forEach((btn,i)=>btn.classList.toggle("active",names[i]===savedWallpaper));
+
 const savedTheme=localStorage.getItem("theme")||"#a995c9";
 applyTheme(savedTheme);
 document.querySelectorAll(".swatch").forEach(btn=>btn.classList.toggle("active",btn.getAttribute("onclick").includes(savedTheme)));
@@ -595,87 +723,177 @@ loadPreferences();
 // CALENDAR
 let calendarDate=new Date(),selectedCalendarDate=new Date();
 let calendarEvents=JSON.parse(localStorage.getItem("calendarEvents")||"{}");
+
 function dateKey(date){
 return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
 }
+
 function renderCalendar(){
 const year=calendarDate.getFullYear(),month=calendarDate.getMonth();
 document.getElementById("monthYear").textContent=calendarDate.toLocaleDateString("en",{month:"long",year:"numeric"});
-const grid=document.getElementById("calendarGrid");grid.innerHTML="";
+
+const grid=document.getElementById("calendarGrid");
+grid.innerHTML="";
+
 ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{
-const div=document.createElement("div");div.className="day-name";div.textContent=day;grid.appendChild(div);
+const div=document.createElement("div");
+div.className="day-name";
+div.textContent=day;
+grid.appendChild(div);
 });
-const firstDay=new Date(year,month,1).getDay(),daysInMonth=new Date(year,month+1,0).getDate(),todayKey=dateKey(new Date());
-for(let i=0;i<firstDay;i++){const empty=document.createElement("div");empty.className="empty";grid.appendChild(empty)}
+
+const firstDay=new Date(year,month,1).getDay();
+const daysInMonth=new Date(year,month+1,0).getDate();
+const todayKey=dateKey(new Date());
+
+for(let i=0;i<firstDay;i++){
+const empty=document.createElement("div");
+empty.className="empty";
+grid.appendChild(empty);
+}
+
 for(let day=1;day<=daysInMonth;day++){
 const date=new Date(year,month,day),div=document.createElement("div");
 div.textContent=day;
+
 if(dateKey(date)===todayKey)div.classList.add("today");
 if(dateKey(date)===dateKey(selectedCalendarDate))div.classList.add("selected");
 if(calendarEvents[dateKey(date)]?.length)div.textContent+=" •";
+
 div.style.cursor="pointer";
 div.onclick=()=>{selectedCalendarDate=date;renderCalendar();showCalendarEvents()};
 grid.appendChild(div);
 }
+
 showCalendarEvents();
 }
-function changeMonth(amount){calendarDate.setMonth(calendarDate.getMonth()+amount);renderCalendar()}
+
+function changeMonth(amount){
+calendarDate.setMonth(calendarDate.getMonth()+amount);
+renderCalendar();
+}
+
 function showCalendarEvents(){
 const key=dateKey(selectedCalendarDate);
 document.getElementById("selectedDate").textContent=selectedCalendarDate.toDateString();
-const list=document.getElementById("eventList");list.innerHTML="";
+
+const list=document.getElementById("eventList");
+list.innerHTML="";
+
 (calendarEvents[key]||[]).forEach((event,index)=>{
-const p=document.createElement("p");p.textContent="♡ "+event+" ";
-const del=document.createElement("button");del.textContent="×";del.className="soft-button";
+const p=document.createElement("p");
+p.textContent="♡ "+event+" ";
+
+const del=document.createElement("button");
+del.textContent="×";
+del.className="soft-button";
 del.onclick=()=>{calendarEvents[key].splice(index,1);saveEvents()};
-p.appendChild(del);list.appendChild(p);
+
+p.appendChild(del);
+list.appendChild(p);
 });
 }
+
 function saveCalendarEvent(){
-const input=document.getElementById("calendarEvent"),value=input.value.trim();
+const input=document.getElementById("calendarEvent");
+const value=input.value.trim();
 if(!value)return;
+
 const key=dateKey(selectedCalendarDate);
 if(!calendarEvents[key])calendarEvents[key]=[];
-calendarEvents[key].push(value);input.value="";saveEvents();
+
+calendarEvents[key].push(value);
+input.value="";
+saveEvents();
 }
-function saveEvents(){localStorage.setItem("calendarEvents",JSON.stringify(calendarEvents));renderCalendar()}
+
+function saveEvents(){
+localStorage.setItem("calendarEvents",JSON.stringify(calendarEvents));
+renderCalendar();
+}
 renderCalendar();
 
 // CALCULATOR
 let calcExpression="";
-function updateCalc(){document.getElementById("calcDisplay").textContent=calcExpression||"0"}
-function calcAdd(value){if(calcExpression.length>30)return;calcExpression+=value;updateCalc()}
-function calcClear(){calcExpression="";updateCalc()}
-function calcDelete(){calcExpression=calcExpression.slice(0,-1);updateCalc()}
+
+function updateCalc(){
+document.getElementById("calcDisplay").textContent=calcExpression||"0";
+}
+
+function calcAdd(value){
+if(calcExpression.length>30)return;
+calcExpression+=value;
+updateCalc();
+}
+
+function calcClear(){
+calcExpression="";
+updateCalc();
+}
+
+function calcDelete(){
+calcExpression=calcExpression.slice(0,-1);
+updateCalc();
+}
+
 function calcEquals(){
 try{
 if(!/^[0-9+\-*/%.() ]+$/.test(calcExpression))throw new Error("Invalid");
 const result=Function('"use strict";return ('+calcExpression+')')();
 if(!Number.isFinite(result))throw new Error("Invalid");
 calcExpression=String(Number(result.toFixed(8)));
-}catch{calcExpression="";document.getElementById("calcDisplay").textContent="Error";return}
+}catch{
+calcExpression="";
+document.getElementById("calcDisplay").textContent="Error";
+return;
+}
 updateCalc();
 }
 
 // TODO LIST
 let todos=JSON.parse(localStorage.getItem("myTodos")||"[]");
-function saveTodos(){localStorage.setItem("myTodos",JSON.stringify(todos));renderTodos()}
-function addTodo(){
-const input=document.getElementById("todoInput"),value=input.value.trim();
-if(!value)return;
-todos.push({text:value,done:false});input.value="";saveTodos();
+
+function saveTodos(){
+localStorage.setItem("myTodos",JSON.stringify(todos));
+renderTodos();
 }
-document.getElementById("todoInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTodo()});
+
+function addTodo(){
+const input=document.getElementById("todoInput");
+const value=input.value.trim();
+if(!value)return;
+
+todos.push({text:value,done:false});
+input.value="";
+saveTodos();
+}
+
+document.getElementById("todoInput").addEventListener("keydown",e=>{
+if(e.key==="Enter")addTodo();
+});
+
 function renderTodos(){
-const list=document.getElementById("todoList");list.innerHTML="";
+const list=document.getElementById("todoList");
+list.innerHTML="";
+
 todos.forEach((todo,index)=>{
-const li=document.createElement("li");if(todo.done)li.classList.add("done");
-const check=document.createElement("input");check.type="checkbox";check.checked=todo.done;
+const li=document.createElement("li");
+if(todo.done)li.classList.add("done");
+
+const check=document.createElement("input");
+check.type="checkbox";
+check.checked=todo.done;
 check.onchange=()=>{todos[index].done=check.checked;saveTodos()};
-const span=document.createElement("span");span.textContent=todo.text;
-const del=document.createElement("button");del.textContent="×";
+
+const span=document.createElement("span");
+span.textContent=todo.text;
+
+const del=document.createElement("button");
+del.textContent="×";
 del.onclick=()=>{todos.splice(index,1);saveTodos()};
-li.append(check,span,del);list.appendChild(li);
+
+li.append(check,span,del);
+list.appendChild(li);
 });
 }
 renderTodos();
@@ -684,17 +902,31 @@ renderTodos();
 async function getWeather(){
 const city=document.getElementById("weatherCity").value.trim();
 const result=document.getElementById("weatherResult");
-if(!city){result.textContent="Please enter a city name.";return}
+
+if(!city){
+result.textContent="Please enter a city name.";
+return;
+}
+
 result.textContent="Looking up the weather... ☁";
+
 try{
 const geoResponse=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json");
 if(!geoResponse.ok)throw new Error();
+
 const geo=await geoResponse.json();
-if(!geo.results?.length){result.textContent="City not found. Try another name.";return}
+if(!geo.results?.length){
+result.textContent="City not found. Try another name.";
+return;
+}
+
 const place=geo.results[0];
+
 const weatherResponse=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+place.latitude+"&longitude="+place.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m");
 if(!weatherResponse.ok)throw new Error();
+
 const current=(await weatherResponse.json()).current;
+
 const descriptions={
 0:["☀️","Clear sky"],1:["🌤️","Mainly clear"],2:["⛅","Partly cloudy"],3:["☁️","Cloudy"],
 45:["🌫️","Foggy"],48:["🌫️","Foggy"],51:["🌦️","Light drizzle"],53:["🌦️","Drizzle"],
@@ -703,19 +935,43 @@ const descriptions={
 81:["🌧️","Rain showers"],82:["⛈️","Heavy showers"],95:["⛈️","Thunderstorm"],
 96:["⛈️","Thunderstorm with hail"],99:["⛈️","Thunderstorm with hail"]
 };
+
 const info=descriptions[current.weather_code]||["🌤️","Weather"];
 result.innerHTML="";
-const icon=document.createElement("div");icon.className="weather-icon";icon.textContent=info[0];
-const cityName=document.createElement("h3");cityName.textContent=place.name;
-const temp=document.createElement("div");temp.className="weather-temp";temp.textContent=Math.round(current.temperature_2m)+"°C";
-const description=document.createElement("p");description.textContent=info[1];
-const feels=document.createElement("p");feels.textContent="Feels like "+Math.round(current.apparent_temperature)+"°C";
-const humidity=document.createElement("p");humidity.textContent="Humidity: "+current.relative_humidity_2m+"%";
-const wind=document.createElement("p");wind.textContent="Wind: "+current.wind_speed_10m+" km/h";
+
+const icon=document.createElement("div");
+icon.className="weather-icon";
+icon.textContent=info[0];
+
+const cityName=document.createElement("h3");
+cityName.textContent=place.name;
+
+const temp=document.createElement("div");
+temp.className="weather-temp";
+temp.textContent=Math.round(current.temperature_2m)+"°C";
+
+const description=document.createElement("p");
+description.textContent=info[1];
+
+const feels=document.createElement("p");
+feels.textContent="Feels like "+Math.round(current.apparent_temperature)+"°C";
+
+const humidity=document.createElement("p");
+humidity.textContent="Humidity: "+current.relative_humidity_2m+"%";
+
+const wind=document.createElement("p");
+wind.textContent="Wind: "+current.wind_speed_10m+" km/h";
+
 result.append(icon,cityName,temp,description,feels,humidity,wind);
-}catch{result.textContent="Couldn't load weather. Check your internet and try again."}
+
+}catch{
+result.textContent="Couldn't load weather. Check your internet and try again.";
 }
-document.getElementById("weatherCity").addEventListener("keydown",e=>{if(e.key==="Enter")getWeather()});
+}
+
+document.getElementById("weatherCity").addEventListener("keydown",e=>{
+if(e.key==="Enter")getWeather();
+});
 
 
 // CLOUD MUSIC PLAYER - SUPABASE STORAGE
@@ -741,13 +997,16 @@ let lyricsSaveTimer=null;
 function likedStorageKey(){
 return currentUser?"likedSongs_"+currentUser.id:"likedSongs";
 }
+
 function loadLikedSongs(){
 try{return JSON.parse(localStorage.getItem(likedStorageKey())||"[]")}
 catch{return []}
 }
+
 function saveLikedSongs(ids){
 localStorage.setItem(likedStorageKey(),JSON.stringify(ids));
 }
+
 let likedSongIds=[];
 
 function fileExtension(file,fallback){
@@ -758,11 +1017,14 @@ return match?match[1].toLowerCase():fallback;
 
 async function getSignedFileUrl(path){
 if(!path)return null;
+
 const {data,error}=await supabaseClient.storage.from(BUCKET).createSignedUrl(path,3600);
+
 if(error){
 console.error("Could not create signed URL:",error);
 return null;
 }
+
 return data.signedUrl;
 }
 
@@ -805,6 +1067,7 @@ return;
 }
 
 songs=[];
+
 for(const row of data){
 const song=await prepareSong(row);
 if(song.audioUrl)songs.push(song);
@@ -881,6 +1144,7 @@ continue;
 }
 
 const song=await prepareSong(row);
+
 if(song.audioUrl){
 songs.push(song);
 added++;
@@ -894,6 +1158,7 @@ message.textContent=songs.length+" songs in your cloud library ☁";
 }else{
 message.textContent="No songs were uploaded.";
 }
+
 this.value="";
 });
 
@@ -930,31 +1195,47 @@ duration.textContent="0:00";
 
 localStorage.setItem("lastSongId_"+currentUser.id,song.id);
 renderPlaylist();
+
 document.getElementById("emptyMessage").textContent="Now playing: "+song.name+" ☁";
 
 if(autoplay)audio.play().catch(()=>playButton.textContent="▶");
 }
 
 function togglePlay(){
-if(!songs.length){musicFiles.click();return}
+if(!songs.length){
+musicFiles.click();
+return;
+}
+
 if(audio.paused)audio.play().catch(()=>playButton.textContent="▶");
 else audio.pause();
 }
+
 audio.addEventListener("play",()=>playButton.textContent="Ⅱ");
 audio.addEventListener("pause",()=>playButton.textContent="▶");
 
 function nextSong(){
 if(!songs.length)return;
+
 let next;
+
 if(shuffle&&songs.length>1){
 do{next=Math.floor(Math.random()*songs.length)}while(next===currentSong);
-}else{next=(currentSong+1)%songs.length}
+}else{
+next=(currentSong+1)%songs.length;
+}
+
 loadSong(next,true);
 }
 
 function previousSong(){
 if(!songs.length)return;
-if(audio.currentTime>3){audio.currentTime=0;return}
+
+if(audio.currentTime>3){
+audio.currentTime=0;
+return;
+}
+
 loadSong((currentSong-1+songs.length)%songs.length,true);
 }
 
@@ -965,22 +1246,38 @@ document.getElementById("shuffleButton").classList.toggle("active",shuffle);
 
 function toggleRepeat(){
 const btn=document.getElementById("repeatButton");
-if(repeat==="off"){repeat="all";btn.textContent="↻"}
-else if(repeat==="all"){repeat="one";btn.textContent="↻¹"}
-else{repeat="off";btn.textContent="↻"}
+
+if(repeat==="off"){
+repeat="all";
+btn.textContent="↻";
+}else if(repeat==="all"){
+repeat="one";
+btn.textContent="↻¹";
+}else{
+repeat="off";
+btn.textContent="↻";
+}
+
 btn.classList.toggle("active",repeat!=="off");
 }
 
 audio.addEventListener("ended",()=>{
-if(repeat==="one"){audio.currentTime=0;audio.play()}
-else if(repeat==="all"){nextSong()}
-else if(currentSong<songs.length-1){loadSong(currentSong+1,true)}
-else{playButton.textContent="▶"}
+if(repeat==="one"){
+audio.currentTime=0;
+audio.play();
+}else if(repeat==="all"){
+nextSong();
+}else if(currentSong<songs.length-1){
+loadSong(currentSong+1,true);
+}else{
+playButton.textContent="▶";
+}
 });
 
 function formatTime(seconds){
 if(!Number.isFinite(seconds))return "0:00";
-const mins=Math.floor(seconds/60),secs=Math.floor(seconds%60);
+const mins=Math.floor(seconds/60);
+const secs=Math.floor(seconds%60);
 return mins+":"+String(secs).padStart(2,"0");
 }
 
@@ -989,12 +1286,15 @@ if(!audio.duration)return;
 progress.value=(audio.currentTime/audio.duration)*100;
 currentTime.textContent=formatTime(audio.currentTime);
 });
+
 audio.addEventListener("loadedmetadata",()=>{
 duration.textContent=formatTime(audio.duration);
 });
+
 progress.addEventListener("input",()=>{
 if(audio.duration)audio.currentTime=(progress.value/100)*audio.duration;
 });
+
 volume.addEventListener("input",()=>{
 audio.volume=Number(volume.value);
 localStorage.setItem("musicVolume",volume.value);
@@ -1005,6 +1305,7 @@ lyricsBox.addEventListener("input",()=>{
 if(!songs.length||!currentUser)return;
 
 clearTimeout(lyricsSaveTimer);
+
 lyricsSaveTimer=setTimeout(async()=>{
 const song=songs[currentSong];
 if(!song)return;
@@ -1033,6 +1334,7 @@ const list=document.getElementById("playlistList");
 list.innerHTML="";
 
 let visibleSongs=songs;
+
 if(libraryView==="liked")visibleSongs=songs.filter(song=>song.liked);
 
 if(libraryView==="playlists"){
@@ -1048,8 +1350,10 @@ return;
 visibleSongs.forEach(song=>{
 const index=songs.findIndex(item=>item.id===song.id);
 const button=document.createElement("button");
+
 button.className="playlist-song";
 if(index===currentSong)button.classList.add("current");
+
 button.textContent=(song.liked?"♥ ":"♫ ")+song.name;
 button.onclick=()=>loadSong(index,true);
 list.appendChild(button);
@@ -1080,9 +1384,15 @@ renderPlaylist();
 
 function renderPlaylistNames(){
 if(libraryView!=="playlists")return;
+
 const list=document.getElementById("playlistList");
 list.innerHTML="";
-if(!playlists.length){list.textContent="Create a playlist with the + button ♡";return}
+
+if(!playlists.length){
+list.textContent="Create a playlist with the + button ♡";
+return;
+}
+
 playlists.forEach(name=>{
 const button=document.createElement("button");
 button.className="playlist-song";
@@ -1094,6 +1404,7 @@ list.appendChild(button);
 function createPlaylist(){
 const name=prompt("What should your playlist be called?");
 if(!name||!name.trim())return;
+
 playlists.push(name.trim());
 localStorage.setItem("myPlaylists",JSON.stringify(playlists));
 libraryView="playlists";
@@ -1104,7 +1415,12 @@ renderPlaylistNames();
 // UPLOAD ALBUM COVER TO CLOUD
 document.getElementById("coverFile").addEventListener("change",async function(){
 const file=this.files[0];
-if(!file||!file.type.startsWith("image/")){this.value="";return}
+
+if(!file||!file.type.startsWith("image/")){
+this.value="";
+return;
+}
+
 if(!songs.length){
 alert("Please add a song first!");
 this.value="";
