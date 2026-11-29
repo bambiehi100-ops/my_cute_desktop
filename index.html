@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cute Desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+:root{
+--accent:#a995c9;--accent-dark:#8974ae;--soft:#f2edf8;
+--pale:#e8ddf5;--surface:#fff;--surface-2:#faf7fd;
+--text:#51485e;--muted:#887c98;
+--wallpaper:linear-gradient(135deg,#e8ddf5,#c9d8ed)
+}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text)}
+.desktop{height:100vh;width:100%;padding:25px;overflow:hidden;background:var(--wallpaper);transition:background .35s}
+.desktop h1{font-family:'Patrick Hand',cursive;font-size:38px;margin:0 0 20px}
+.icons{display:grid;grid-template-columns:repeat(2,105px);gap:15px;width:230px}
+.icons button{background:transparent;border:0;padding:5px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Patrick Hand',cursive;font-size:16px;color:var(--text);cursor:pointer;border-radius:16px}
+.icons button:hover{background:var(--soft);transform:translateY(-3px)}
+.icons img{width:75px;height:75px;object-fit:contain}
+
+.window{position:absolute;top:115px;left:200px;width:360px;max-width:95vw;max-height:calc(100vh - 90px);background:var(--surface);border:1px solid white;border-radius:20px;overflow:auto;display:none;box-shadow:0 12px 35px #00000018;color:var(--text);z-index:2}
+.title-bar{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,var(--accent),var(--soft));color:var(--text);padding:13px 15px;display:flex;justify-content:space-between;align-items:center;font-family:'Patrick Hand',cursive;font-size:21px;font-weight:600;cursor:grab;user-select:none}
+.window-buttons{display:flex;gap:6px}
+.title-bar button{border:0;border-radius:50%;background:#ffffffaa;color:var(--text);font-size:18px;cursor:pointer;width:27px;height:25px}
+.content{padding:18px}
+.window.maximized{top:10px!important;left:10px!important;width:calc(100vw - 20px)!important;height:calc(100vh - 78px)!important;max-height:none}
+.window.minimized{display:none!important}
+textarea,input,select{font-family:inherit;color:var(--text)}
+textarea{width:100%;min-height:150px;padding:14px;border:0;border-radius:14px;outline:none;resize:vertical;font-family:'Patrick Hand',cursive;font-size:18px;background:var(--surface-2)}
+.app-button{border:0;border-radius:12px;background:var(--accent);color:white;padding:10px 15px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.app-button:hover{background:var(--accent-dark)}
+.soft-button{border:0;border-radius:12px;background:var(--soft);color:var(--text);padding:10px 13px;cursor:pointer}
+
+.taskbar{position:fixed;bottom:0;left:0;width:100%;height:58px;background:var(--surface-2);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-top:1px solid white;z-index:10000}
+.start-button{background:var(--accent);color:white;border:0;padding:10px 24px;border-radius:20px;font-family:'Patrick Hand',cursive;font-size:19px;cursor:pointer}
+.clock{color:var(--text);font-size:13px}
+.start-menu{position:fixed;bottom:68px;left:15px;width:260px;padding:20px;background:var(--surface);border-radius:20px;box-shadow:0 5px 25px #0002;border:1px solid white;display:none;z-index:10001}
+.start-menu button{display:block;width:100%;padding:12px;margin-top:8px;border:0;border-radius:12px;background:var(--soft);color:var(--text);text-align:left;cursor:pointer;font-family:'Patrick Hand',cursive;font-size:17px}
+
+.setting-section{margin-bottom:22px}
+.setting-section h3{font-family:'Patrick Hand',cursive;font-size:20px}
+.choices{display:flex;flex-wrap:wrap;gap:9px}
+.choice{border:2px solid transparent;border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--text);cursor:pointer}
+.choice.active{border-color:var(--accent)}
+.swatch{width:35px;height:35px;border-radius:50%;border:3px solid white;cursor:pointer}
+.swatch.active{outline:3px solid var(--accent);outline-offset:3px}
+
+#music{width:min(900px,95vw);height:650px;max-height:calc(100vh - 85px)}
+.music-layout{display:grid;grid-template-columns:230px 1fr;height:calc(100% - 60px)}
+.music-sidebar{background:var(--surface-2);padding:15px;overflow-y:auto}
+.sidebar-item{display:block;width:100%;border:0;background:transparent;color:var(--text);padding:11px;border-radius:12px;text-align:left;font-family:'Patrick Hand',cursive;font-size:18px;cursor:pointer}
+.sidebar-item:hover,.sidebar-item.active{background:var(--soft)}
+.add-music{display:block;width:100%;border:2px solid var(--accent);border-radius:30px;padding:10px;background:var(--soft);color:var(--text);font-family:'Patrick Hand',cursive;cursor:pointer;margin:12px 0;text-align:center}
+input[type=file]{display:none}
+.playlist-heading{display:flex;justify-content:space-between;align-items:center;font-family:'Patrick Hand',cursive;font-size:20px}
+.playlist-heading button{border:0;background:transparent;color:var(--text);font-size:24px;cursor:pointer}
+.playlist-song{width:100%;border:0;background:transparent;color:var(--text);text-align:left;padding:9px;font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:10px;overflow-wrap:anywhere}
+.playlist-song:hover,.playlist-song.current{background:var(--soft)}
+.music-main{padding:20px;overflow-y:auto;background:linear-gradient(135deg,var(--surface-2),var(--soft))}
+.player-top{display:grid;grid-template-columns:minmax(130px,210px) 1fr;gap:18px;align-items:center}
+.album-cover{width:100%;aspect-ratio:1;border-radius:17px;background:linear-gradient(135deg,var(--soft),var(--pale));display:flex;justify-content:center;align-items:center;overflow:hidden;font-size:70px}
+.album-cover img{width:100%;height:100%;object-fit:cover}
+.song-info{min-width:0}
+.song-info h2{font-family:'Patrick Hand',cursive;font-size:32px;margin:0;overflow-wrap:anywhere}
+.song-info p{font-size:18px}
+.upload-cover{font-size:12px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.time-labels{display:flex;justify-content:space-between;font-size:12px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:15px}
+.control-button{width:42px;height:42px;border-radius:50%;border:2px solid white;background:var(--surface);color:var(--text);font-size:18px;cursor:pointer}
+.control-button.active{background:var(--soft);border-color:var(--accent)}
+.play-button{width:65px;height:65px;background:var(--accent);color:white}
+.volume-area{display:flex;align-items:center;gap:10px;margin-top:15px}
+.lyrics-panel{margin-top:22px;padding:14px;background:var(--surface);border-radius:20px}
+.lyrics-heading{display:flex;justify-content:space-between;font-family:'Patrick Hand',cursive;font-size:23px;margin-bottom:8px}
+#lyrics{height:90px;min-height:90px;background:var(--soft)}
+
+.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.calendar-header button{border:0;background:var(--soft);color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calendar-grid div{padding:9px 2px;border-radius:9px;font-size:13px}
+.calendar-grid .day-name{font-weight:bold;color:var(--muted)}
+.calendar-grid .today{background:var(--accent);color:white;font-weight:bold}
+.calendar-grid .selected{outline:2px solid var(--accent)}
+.calendar-grid .empty{visibility:hidden}
+.calendar-note{margin-top:15px;font-size:14px}
+
+.calculator-display{width:100%;min-height:65px;border-radius:14px;background:var(--soft);padding:15px;text-align:right;font-size:27px;overflow:hidden;margin-bottom:12px}
+.calculator-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calculator-grid button{border:0;background:var(--soft);color:var(--text);border-radius:13px;padding:17px 5px;font-size:19px;cursor:pointer}
+.calculator-grid button.operator{background:var(--pale)}
+.calculator-grid button.equals{background:var(--accent);color:white}
+
+.todo-input-row{display:flex;gap:7px}
+.todo-input-row input{flex:1;min-width:0;border:1px solid var(--pale);background:var(--surface-2);padding:12px;border-radius:12px;outline:none}
+.todo-list{list-style:none;padding:0;margin-top:15px}
+.todo-list li{display:flex;align-items:center;gap:9px;background:var(--soft);padding:11px;border-radius:12px;margin-bottom:8px}
+.todo-list li span{flex:1;overflow-wrap:anywhere}
+.todo-list li.done span{text-decoration:line-through;opacity:.55}
+.todo-list li button{border:0;background:transparent;color:var(--text);cursor:pointer;font-size:17px}
+
+.weather-search{display:flex;gap:7px}
+.weather-search input{flex:1;min-width:0;border:1px solid var(--pale);border-radius:12px;padding:11px;background:var(--surface-2);outline:none}
+.weather-result{text-align:center;padding:22px 10px;background:var(--soft);border-radius:18px;margin-top:15px}
+.weather-icon{font-size:55px}
+.weather-temp{font-size:42px;font-weight:bold}
+.weather-result p{margin:7px}
+.empty-message{font-size:13px;color:var(--muted);text-align:center;margin:12px 0}
+
+button,.window,textarea,.start-menu,.taskbar{transition:background .3s,color .3s,border-color .3s}
+@media(max-width:650px){
+.music-layout{grid-template-columns:115px 1fr}
+.music-sidebar{padding:8px 5px}
+.sidebar-item{font-size:14px;padding:8px 4px}
+.music-main{padding:10px}
+.player-top{grid-template-columns:1fr}
+.album-cover{max-width:145px;margin:auto}
+.song-info h2{font-size:25px}
+.controls{justify-content:center;flex-wrap:wrap}
+.control-button{width:36px;height:36px}
+.play-button{width:52px;height:52px}
+}
+</style>
+</head>
+
+<body>
+<div class="desktop">
+<h1>My Desktop ♡</h1>
+
+<div class="icons">
+<button onclick="openWindow('music')"><img src="music-player.png" alt="Music Player">Music Player</button>
+<button onclick="openWindow('notes')"><img src="notes.png" alt="Notes">Notes</button>
+<button onclick="openWindow('calendar')"><img src="calendar.png" alt="Calendar">Calendar</button>
+<button onclick="openWindow('settings')"><img src="settings.png" alt="Settings">Settings</button>
+<button onclick="openWindow('calculator')"><img src="calculator.png" alt="Calculator">Calculator</button>
+<button onclick="openWindow('todo')"><img src="todo-list.png" alt="To-do List">To-do List</button>
+<button onclick="openWindow('weather')"><img src="weather.png" alt="Weather">Weather</button>
+</div>
+
+<!-- NOTES -->
+<div class="window" id="notes">
+<div class="title-bar"><span>My Notes ♡</span><div class="window-buttons">
+<button onclick="minimizeWindow('notes')">−</button><button onclick="maximizeWindow('notes')">□</button><button onclick="closeWindow('notes')">×</button>
+</div></div>
+<div class="content">
+<textarea id="notesText" placeholder="Write something cute..."></textarea>
+<p class="empty-message">Your notes save automatically ♡</p>
+</div>
+</div>
+
+<!-- MUSIC PLAYER -->
+<div class="window" id="music">
+<div class="title-bar"><span>☁ Cloud Player ♫</span><div class="window-buttons">
+<button onclick="minimizeWindow('music')">−</button><button onclick="maximizeWindow('music')">□</button><button onclick="closeWindow('music')">×</button>
+</div></div>
+
+<div class="music-layout">
+<aside class="music-sidebar">
+<button class="sidebar-item active" onclick="showLibrary()">⌂ Your Library</button>
+<button class="sidebar-item" onclick="showPlaylist()">♡ Playlists</button>
+<button class="sidebar-item" onclick="showLibrary()">♫ All Songs</button>
+<button class="sidebar-item" onclick="showLiked()">♡ Liked Songs</button>
+<hr style="border:1px solid var(--pale)">
+<label class="add-music">+ Add Songs
+<input type="file" id="musicFiles" accept="audio/*" multiple>
+</label>
+<div class="playlist-heading">Playlists <button onclick="createPlaylist()">+</button></div>
+<div id="playlistList"></div>
+</aside>
+
+<main class="music-main">
+<div class="player-top">
+<div>
+<div class="album-cover" id="albumCover">☁</div>
+<label class="upload-cover">Change album cover
+<input type="file" id="coverFile" accept="image/*">
+</label>
+</div>
+<div class="song-info">
+<h2 id="songTitle">Song name ♡</h2>
+<p id="artistName">Artist name</p>
+<div style="margin-top:15px">
+<input type="range" id="progress" min="0" max="100" value="0">
+<div class="time-labels"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+</div>
+<div class="controls">
+<button class="control-button" id="shuffleButton" onclick="toggleShuffle()">⤨</button>
+<button class="control-button" onclick="previousSong()">◀◀</button>
+<button class="control-button play-button" id="playButton" onclick="togglePlay()">▶</button>
+<button class="control-button" onclick="nextSong()">▶▶</button>
+<button class="control-button" id="repeatButton" onclick="toggleRepeat()">↻</button>
+</div>
+<div class="volume-area"><span>🔊</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></div>
+</div>
+</div>
+
+<div class="lyrics-panel">
+<div class="lyrics-heading"><span>✦ Lyrics</span><span>Now Playing ♫</span></div>
+<textarea id="lyrics" placeholder="Write or paste your own lyrics here..."></textarea>
+</div>
+<p class="empty-message" id="emptyMessage">Add your favourite songs to get started ☁</p>
+<audio id="audio"></audio>
+</main>
+</div>
+</div>
+
+<!-- CALENDAR -->
+<div class="window" id="calendar">
+<div class="title-bar"><span>My Calendar ♡</span><div class="window-buttons">
+<button onclick="minimizeWindow('calendar')">−</button><button onclick="maximizeWindow('calendar')">□</button><button onclick="closeWindow('calendar')">×</button>
+</div></div>
+<div class="content">
+<div class="calendar-header"><button onclick="changeMonth(-1)">❮</button><strong id="monthYear"></strong><button onclick="changeMonth(1)">❯</button></div>
+<div class="calendar-grid" id="calendarGrid"></div>
+<div class="calendar-note">
+<p id="selectedDate">Select a date ♡</p>
+<input type="text" id="calendarEvent" placeholder="Add an event..." style="width:100%;padding:11px;border:1px solid var(--pale);border-radius:10px;background:var(--surface-2)">
+<button class="app-button" onclick="saveCalendarEvent()" style="margin-top:10px">Save event</button>
+<div id="eventList"></div>
+</div>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div class="window" id="settings">
+<div class="title-bar"><span>Personalization ♡</span><div class="window-buttons">
+<button onclick="minimizeWindow('settings')">−</button><button onclick="maximizeWindow('settings')">□</button><button onclick="closeWindow('settings')">×</button>
+</div></div>
+<div class="content">
+<div class="setting-section">
+<h3>Choose your wallpaper</h3>
+<div class="choices">
+<button class="choice" onclick="wallpaper('lavender',this)">Lavender</button>
+<button class="choice" onclick="wallpaper('blue',this)">Cloud blue</button>
+<button class="choice" onclick="wallpaper('pink',this)">Blush pink</button>
+<button class="choice" onclick="wallpaper('sage',this)">Sage</button>
+</div>
+</div>
+<div class="setting-section">
+<h3>Choose your theme</h3>
+<p style="font-size:13px;color:var(--muted)">Change the colours of your whole desktop!</p>
+<div class="choices">
+<button class="swatch" aria-label="Lavender theme" style="background:#a995c9" onclick="theme('#a995c9',this)"></button>
+<button class="swatch" aria-label="Blue theme" style="background:#83b6d9" onclick="theme('#83b6d9',this)"></button>
+<button class="swatch" aria-label="Pink theme" style="background:#d89eae" onclick="theme('#d89eae',this)"></button>
+<button class="swatch" aria-label="Sage theme" style="background:#92aa91" onclick="theme('#92aa91',this)"></button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CALCULATOR -->
+<div class="window" id="calculator">
+<div class="title-bar"><span>Calculator ♡</span><div class="window-buttons">
+<button onclick="minimizeWindow('calculator')">−</button><button onclick="maximizeWindow('calculator')">□</button><button onclick="closeWindow('calculator')">×</button>
+</div></div>
+<div class="content">
+<div class="calculator-display" id="calcDisplay">0</div>
+<div class="calculator-grid">
+<button onclick="calcClear()">AC</button><button onclick="calcDelete()">DEL</button><button class="operator" onclick="calcAdd('%')">%</button><button class="operator" onclick="calcAdd('/')">÷</button>
+<button onclick="calcAdd('7')">7</button><button onclick="calcAdd('8')">8</button><button onclick="calcAdd('9')">9</button><button class="operator" onclick="calcAdd('*')">×</button>
+<button onclick="calcAdd('4')">4</button><button onclick="calcAdd('5')">5</button><button onclick="calcAdd('6')">6</button><button class="operator" onclick="calcAdd('-')">−</button>
+<button onclick="calcAdd('1')">1</button><button onclick="calcAdd('2')">2</button><button onclick="calcAdd('3')">3</button><button class="operator" onclick="calcAdd('+')">+</button>
+<button onclick="calcAdd('0')" style="grid-column:span 2">0</button><button onclick="calcAdd('.')">.</button><button class="equals" onclick="calcEquals()">=</button>
+</div>
+</div>
+</div>
+
+<!-- TO DO LIST -->
+<div class="window" id="todo">
+<div class="title-bar"><span>My To-do List ♡</span><div class="window-buttons">
+<button onclick="minimizeWindow('todo')">−</button><button onclick="maximizeWindow('todo')">□</button><button onclick="closeWindow('todo')">×</button>
+</div></div>
+<div class="content">
+<h3>Things to get done ✨</h3>
+<div class="todo-input-row"><input id="todoInput" placeholder="Add a task..."><button class="app-button" onclick="addTodo()">+</button></div>
+<ul class="todo-list" id="todoList"></ul>
+</div>
+</div>
+
+<!-- WEATHER -->
+<div class="window" id="weather">
+<div class="title-bar"><span>Weather ☁</span><div class="window-buttons">
+<button onclick="minimizeWindow('weather')">−</button><button onclick="maximizeWindow('weather')">□</button><button onclick="closeWindow('weather')">×</button>
+</div></div>
+<div class="content">
+<h3>Check the weather ♡</h3>
+<div class="weather-search"><input id="weatherCity" placeholder="Enter a city..."><button class="app-button" onclick="getWeather()">Search</button></div>
+<div class="weather-result" id="weatherResult"><div class="weather-icon">🌤️</div><p>Search for a city to see its weather!</p></div>
+<p class="empty-message">Weather information requires an internet connection.</p>
+</div>
+</div>
+</div>
+
+<!-- START MENU -->
+<div class="start-menu" id="startMenu">
+<h2>Welcome ♡</h2>
+<button onclick="openWindow('notes');toggleStart()">Notes</button>
+<button onclick="openWindow('music');toggleStart()">Cloud Player</button>
+<button onclick="openWindow('calendar');toggleStart()">Calendar</button>
+<button onclick="openWindow('calculator');toggleStart()">Calculator</button>
+<button onclick="openWindow('todo');toggleStart()">To-do List</button>
+<button onclick="openWindow('weather');toggleStart()">Weather</button>
+<button onclick="openWindow('settings');toggleStart()">Settings</button>
+</div>
+
+<div class="taskbar"><button class="start-button" onclick="toggleStart()">Start ♡</button><div class="clock" id="clock"></div></div>
+
+<script>
+// WINDOW CONTROLS
+let layer=1;
+function bringToFront(win){layer++;win.style.zIndex=layer}
+function openWindow(id){const win=document.getElementById(id);win.style.display="block";win.classList.remove("minimized");bringToFront(win)}
+function closeWindow(id){document.getElementById(id).style.display="none"}
+function minimizeWindow(id){document.getElementById(id).classList.add("minimized")}
+function maximizeWindow(id){const win=document.getElementById(id);win.classList.toggle("maximized");bringToFront(win)}
+
+document.querySelectorAll(".window").forEach(win=>{
+const bar=win.querySelector(".title-bar");
+let dragging=false,offsetX=0,offsetY=0;
+bar.addEventListener("mousedown",e=>{
+if(e.target.closest("button"))return;
+dragging=true;bringToFront(win);
+offsetX=e.clientX-win.offsetLeft;offsetY=e.clientY-win.offsetTop;
+});
+document.addEventListener("mousemove",e=>{
+if(!dragging||win.classList.contains("maximized"))return;
+win.style.left=(e.clientX-offsetX)+"px";
+win.style.top=(e.clientY-offsetY)+"px";
+});
+document.addEventListener("mouseup",()=>dragging=false);
+});
+
+function toggleStart(){
+const menu=document.getElementById("startMenu");
+menu.style.display=menu.style.display==="block"?"none":"block";
+}
+
+// CLOCK
+function updateClock(){
+document.getElementById("clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+}
+updateClock();
+setInterval(updateClock,1000);
+
+// NOTES
+const notesText=document.getElementById("notesText");
+notesText.value=localStorage.getItem("myNotes")||"";
+notesText.addEventListener("input",()=>localStorage.setItem("myNotes",notesText.value));
+
+// WALLPAPER
+const backgrounds={
+lavender:"linear-gradient(135deg,#e8ddf5,#c9d8ed)",
+blue:"linear-gradient(135deg,#c8e5f5,#e4f0fa)",
+pink:"linear-gradient(135deg,#f8dce7,#f2cbd9)",
+sage:"linear-gradient(135deg,#dce8d9,#b9cdb8)"
+};
+function wallpaper(type,button){
+document.documentElement.style.setProperty("--wallpaper",backgrounds[type]);
+localStorage.setItem("wallpaper",type);
+document.querySelectorAll(".setting-section:first-child .choice").forEach(btn=>btn.classList.remove("active"));
+if(button)button.classList.add("active");
+}
+
+// THEMES
+const themes={
+"#a995c9":{accent:"#a995c9",dark:"#8974ae",soft:"#f2edf8",pale:"#e8ddf5",surface:"#fff",surface2:"#faf7fd",text:"#51485e",muted:"#887c98"},
+"#83b6d9":{accent:"#83b6d9",dark:"#588fb9",soft:"#eaf4fb",pale:"#d6e9f7",surface:"#fff",surface2:"#f5faff",text:"#365f7e",muted:"#789bb5"},
+"#d89eae":{accent:"#d89eae",dark:"#bd7e93",soft:"#fceef2",pale:"#f8dce7",surface:"#fff",surface2:"#fff8fa",text:"#805264",muted:"#ad8190"},
+"#92aa91":{accent:"#92aa91",dark:"#718c70",soft:"#eff5ed",pale:"#dce8d9",surface:"#fff",surface2:"#f8fbf6",text:"#4d654d",muted:"#819581"}
+};
+function applyTheme(color){
+const t=themes[color]||themes["#a995c9"],root=document.documentElement;
+root.style.setProperty("--accent",t.accent);
+root.style.setProperty("--accent-dark",t.dark);
+root.style.setProperty("--soft",t.soft);
+root.style.setProperty("--pale",t.pale);
+root.style.setProperty("--surface",t.surface);
+root.style.setProperty("--surface-2",t.surface2);
+root.style.setProperty("--text",t.text);
+root.style.setProperty("--muted",t.muted);
+}
+function theme(color,button){
+applyTheme(color);localStorage.setItem("theme",color);
+document.querySelectorAll(".swatch").forEach(btn=>btn.classList.remove("active"));
+if(button)button.classList.add("active");
+}
+function loadPreferences(){
+const savedWallpaper=localStorage.getItem("wallpaper")||"lavender";
+document.documentElement.style.setProperty("--wallpaper",backgrounds[savedWallpaper]||backgrounds.lavender);
+const names=["lavender","blue","pink","sage"];
+document.querySelectorAll(".setting-section:first-child .choice").forEach((btn,i)=>btn.classList.toggle("active",names[i]===savedWallpaper));
+const savedTheme=localStorage.getItem("theme")||"#a995c9";
+applyTheme(savedTheme);
+document.querySelectorAll(".swatch").forEach(btn=>btn.classList.toggle("active",btn.getAttribute("onclick").includes(savedTheme)));
+}
+loadPreferences();
+
+// CALENDAR
+let calendarDate=new Date(),selectedCalendarDate=new Date();
+let calendarEvents=JSON.parse(localStorage.getItem("calendarEvents")||"{}");
+function dateKey(date){
+return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+function renderCalendar(){
+const year=calendarDate.getFullYear(),month=calendarDate.getMonth();
+document.getElementById("monthYear").textContent=calendarDate.toLocaleDateString("en",{month:"long",year:"numeric"});
+const grid=document.getElementById("calendarGrid");grid.innerHTML="";
+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{
+const div=document.createElement("div");div.className="day-name";div.textContent=day;grid.appendChild(div);
+});
+const firstDay=new Date(year,month,1).getDay(),daysInMonth=new Date(year,month+1,0).getDate(),todayKey=dateKey(new Date());
+for(let i=0;i<firstDay;i++){const empty=document.createElement("div");empty.className="empty";grid.appendChild(empty)}
+for(let day=1;day<=daysInMonth;day++){
+const date=new Date(year,month,day),div=document.createElement("div");
+div.textContent=day;
+if(dateKey(date)===todayKey)div.classList.add("today");
+if(dateKey(date)===dateKey(selectedCalendarDate))div.classList.add("selected");
+if(calendarEvents[dateKey(date)]?.length)div.textContent+=" •";
+div.style.cursor="pointer";
+div.onclick=()=>{selectedCalendarDate=date;renderCalendar();showCalendarEvents()};
+grid.appendChild(div);
+}
+showCalendarEvents();
+}
+function changeMonth(amount){calendarDate.setMonth(calendarDate.getMonth()+amount);renderCalendar()}
+function showCalendarEvents(){
+const key=dateKey(selectedCalendarDate);
+document.getElementById("selectedDate").textContent=selectedCalendarDate.toDateString();
+const list=document.getElementById("eventList");list.innerHTML="";
+(calendarEvents[key]||[]).forEach((event,index)=>{
+const p=document.createElement("p");p.textContent="♡ "+event+" ";
+const del=document.createElement("button");del.textContent="×";del.className="soft-button";
+del.onclick=()=>{calendarEvents[key].splice(index,1);saveEvents()};
+p.appendChild(del);list.appendChild(p);
+});
+}
+function saveCalendarEvent(){
+const input=document.getElementById("calendarEvent"),value=input.value.trim();
+if(!value)return;
+const key=dateKey(selectedCalendarDate);
+if(!calendarEvents[key])calendarEvents[key]=[];
+calendarEvents[key].push(value);input.value="";saveEvents();
+}
+function saveEvents(){localStorage.setItem("calendarEvents",JSON.stringify(calendarEvents));renderCalendar()}
+renderCalendar();
+
+// CALCULATOR
+let calcExpression="";
+function updateCalc(){document.getElementById("calcDisplay").textContent=calcExpression||"0"}
+function calcAdd(value){if(calcExpression.length>30)return;calcExpression+=value;updateCalc()}
+function calcClear(){calcExpression="";updateCalc()}
+function calcDelete(){calcExpression=calcExpression.slice(0,-1);updateCalc()}
+function calcEquals(){
+try{
+if(!/^[0-9+\-*/%.() ]+$/.test(calcExpression))throw new Error("Invalid");
+const result=Function('"use strict";return ('+calcExpression+')')();
+if(!Number.isFinite(result))throw new Error("Invalid");
+calcExpression=String(Number(result.toFixed(8)));
+}catch{calcExpression="";document.getElementById("calcDisplay").textContent="Error";return}
+updateCalc();
+}
+
+// TODO LIST
+let todos=JSON.parse(localStorage.getItem("myTodos")||"[]");
+function saveTodos(){localStorage.setItem("myTodos",JSON.stringify(todos));renderTodos()}
+function addTodo(){
+const input=document.getElementById("todoInput"),value=input.value.trim();
+if(!value)return;
+todos.push({text:value,done:false});input.value="";saveTodos();
+}
+document.getElementById("todoInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTodo()});
+function renderTodos(){
+const list=document.getElementById("todoList");list.innerHTML="";
+todos.forEach((todo,index)=>{
+const li=document.createElement("li");if(todo.done)li.classList.add("done");
+const check=document.createElement("input");check.type="checkbox";check.checked=todo.done;
+check.onchange=()=>{todos[index].done=check.checked;saveTodos()};
+const span=document.createElement("span");span.textContent=todo.text;
+const del=document.createElement("button");del.textContent="×";
+del.onclick=()=>{todos.splice(index,1);saveTodos()};
+li.append(check,span,del);list.appendChild(li);
+});
+}
+renderTodos();
+
+// WEATHER
+async function getWeather(){
+const city=document.getElementById("weatherCity").value.trim();
+const result=document.getElementById("weatherResult");
+if(!city){result.textContent="Please enter a city name.";return}
+result.textContent="Looking up the weather... ☁";
+try{
+const geoResponse=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json");
+if(!geoResponse.ok)throw new Error();
+const geo=await geoResponse.json();
+if(!geo.results?.length){result.textContent="City not found. Try another name.";return}
+const place=geo.results[0];
+const weatherResponse=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+place.latitude+"&longitude="+place.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m");
+if(!weatherResponse.ok)throw new Error();
+const current=(await weatherResponse.json()).current;
+const descriptions={
+0:["☀️","Clear sky"],1:["🌤️","Mainly clear"],2:["⛅","Partly cloudy"],3:["☁️","Cloudy"],
+45:["🌫️","Foggy"],48:["🌫️","Foggy"],51:["🌦️","Light drizzle"],53:["🌦️","Drizzle"],
+55:["🌧️","Heavy drizzle"],61:["🌧️","Light rain"],63:["🌧️","Rain"],65:["🌧️","Heavy rain"],
+71:["🌨️","Light snow"],73:["❄️","Snow"],75:["❄️","Heavy snow"],80:["🌦️","Rain showers"],
+81:["🌧️","Rain showers"],82:["⛈️","Heavy showers"],95:["⛈️","Thunderstorm"],
+96:["⛈️","Thunderstorm with hail"],99:["⛈️","Thunderstorm with hail"]
+};
+const info=descriptions[current.weather_code]||["🌤️","Weather"];
+result.innerHTML="";
+const icon=document.createElement("div");icon.className="weather-icon";icon.textContent=info[0];
+const cityName=document.createElement("h3");cityName.textContent=place.name;
+const temp=document.createElement("div");temp.className="weather-temp";temp.textContent=Math.round(current.temperature_2m)+"°C";
+const description=document.createElement("p");description.textContent=info[1];
+const feels=document.createElement("p");feels.textContent="Feels like "+Math.round(current.apparent_temperature)+"°C";
+const humidity=document.createElement("p");humidity.textContent="Humidity: "+current.relative_humidity_2m+"%";
+const wind=document.createElement("p");wind.textContent="Wind: "+current.wind_speed_10m+" km/h";
+result.append(icon,cityName,temp,description,feels,humidity,wind);
+}catch{result.textContent="Couldn't load weather. Check your internet and try again."}
+}
+document.getElementById("weatherCity").addEventListener("keydown",e=>{if(e.key==="Enter")getWeather()});
+
+// MUSIC PLAYER - SAVES SONGS AND COVERS USING INDEXEDDB
+const audio=document.getElementById("audio");
+const musicFiles=document.getElementById("musicFiles");
+const songTitle=document.getElementById("songTitle");
+const artistName=document.getElementById("artistName");
+const playButton=document.getElementById("playButton");
+const progress=document.getElementById("progress");
+const currentTime=document.getElementById("currentTime");
+const duration=document.getElementById("duration");
+const volume=document.getElementById("volume");
+const lyricsBox=document.getElementById("lyrics");
+
+let songs=[];
+let currentSong=0;
+let shuffle=false;
+let repeat="off";
+let currentAudioURL=null;
+let currentCoverURL=null;
+let libraryView="all";
+let playlists=JSON.parse(localStorage.getItem("myPlaylists")||"[]");
+
+const DB_NAME="MyCuteDesktopMusic";
+const DB_VERSION=1;
+let musicDB;
+
+function openMusicDB(){
+return new Promise((resolve,reject)=>{
+const request=indexedDB.open(DB_NAME,DB_VERSION);
+request.onupgradeneeded=()=>{
+const db=request.result;
+if(!db.objectStoreNames.contains("songs")){
+db.createObjectStore("songs",{keyPath:"id"});
+}
+};
+request.onsuccess=()=>{musicDB=request.result;resolve(musicDB)};
+request.onerror=()=>reject(request.error);
+});
+}
+
+function saveSong(song){
+return new Promise((resolve,reject)=>{
+const transaction=musicDB.transaction("songs","readwrite");
+transaction.objectStore("songs").put(song);
+transaction.oncomplete=()=>resolve();
+transaction.onerror=()=>reject(transaction.error);
+});
+}
+
+function getAllSavedSongs(){
+return new Promise((resolve,reject)=>{
+const request=musicDB.transaction("songs","readonly").objectStore("songs").getAll();
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+});
+}
+
+function deleteSavedSong(id){
+return new Promise((resolve,reject)=>{
+const transaction=musicDB.transaction("songs","readwrite");
+transaction.objectStore("songs").delete(id);
+transaction.oncomplete=()=>resolve();
+transaction.onerror=()=>reject(transaction.error);
+});
+}
+
+function makeSongURLs(song){
+if(currentAudioURL)URL.revokeObjectURL(currentAudioURL);
+currentAudioURL=URL.createObjectURL(song.file);
+audio.src=currentAudioURL;
+
+if(currentCoverURL)URL.revokeObjectURL(currentCoverURL);
+currentCoverURL=null;
+
+const cover=document.getElementById("albumCover");
+cover.innerHTML="☁";
+if(song.cover){
+currentCoverURL=URL.createObjectURL(song.cover);
+const img=document.createElement("img");
+img.src=currentCoverURL;
+img.alt="Album cover";
+cover.replaceChildren(img);
+}
+}
+
+async function initialiseMusic(){
+try{
+await openMusicDB();
+songs=await getAllSavedSongs();
+
+const savedVolume=localStorage.getItem("musicVolume");
+audio.volume=savedVolume===null?0.8:Number(savedVolume);
+volume.value=audio.volume;
+
+renderPlaylist();
+
+const lastSongId=localStorage.getItem("lastSongId");
+const savedIndex=songs.findIndex(song=>song.id===lastSongId);
+
+if(songs.length){
+loadSong(savedIndex>=0?savedIndex:0,false);
+document.getElementById("emptyMessage").textContent=songs.length+" songs in your library ☁";
+}else{
+document.getElementById("emptyMessage").textContent="Add your favourite songs to get started ☁";
+}
+renderPlaylistNames();
+}catch(error){
+console.error("Music storage could not be opened:",error);
+document.getElementById("emptyMessage").textContent="Music storage could not be opened in this browser.";
+}
+}
+
+musicFiles.addEventListener("change",async function(){
+const files=Array.from(this.files);
+let added=0;
+
+for(const file of files){
+if(!file.type.startsWith("audio/"))continue;
+const song={
+id:crypto.randomUUID(),
+name:file.name.replace(/\.[^/.]+$/,""),
+artist:"Your music",
+file:file,
+cover:null,
+lyrics:"",
+liked:false
+};
+await saveSong(song);
+songs.push(song);
+added++;
+}
+
+if(added){
+renderPlaylist();
+if(songs.length===added)loadSong(0,false);
+document.getElementById("emptyMessage").textContent=songs.length+" songs in your library ☁";
+}
+this.value="";
+});
+
+function loadSong(index,autoplay=false){
+if(!songs.length)return;
+if(index<0||index>=songs.length)return;
+
+currentSong=index;
+const song=songs[index];
+
+makeSongURLs(song);
+songTitle.textContent=song.name;
+artistName.textContent=song.artist||"Your music";
+lyricsBox.value=song.lyrics||"";
+playButton.textContent="▶";
+progress.value=0;
+currentTime.textContent="0:00";
+duration.textContent="0:00";
+
+localStorage.setItem("lastSongId",song.id);
+renderPlaylist();
+document.getElementById("emptyMessage").textContent="Now playing: "+song.name+" ☁";
+
+if(autoplay)audio.play().catch(()=>playButton.textContent="▶");
+}
+
+function togglePlay(){
+if(!songs.length){musicFiles.click();return}
+if(audio.paused)audio.play().catch(()=>playButton.textContent="▶");
+else audio.pause();
+}
+audio.addEventListener("play",()=>playButton.textContent="Ⅱ");
+audio.addEventListener("pause",()=>playButton.textContent="▶");
+
+function nextSong(){
+if(!songs.length)return;
+let next;
+if(shuffle&&songs.length>1){
+do{next=Math.floor(Math.random()*songs.length)}while(next===currentSong);
+}else{next=(currentSong+1)%songs.length}
+loadSong(next,true);
+}
+
+function previousSong(){
+if(!songs.length)return;
+if(audio.currentTime>3){audio.currentTime=0;return}
+loadSong((currentSong-1+songs.length)%songs.length,true);
+}
+
+function toggleShuffle(){
+shuffle=!shuffle;
+document.getElementById("shuffleButton").classList.toggle("active",shuffle);
+}
+
+function toggleRepeat(){
+const btn=document.getElementById("repeatButton");
+if(repeat==="off"){repeat="all";btn.textContent="↻"}
+else if(repeat==="all"){repeat="one";btn.textContent="↻¹"}
+else{repeat="off";btn.textContent="↻"}
+btn.classList.toggle("active",repeat!=="off");
+}
+
+audio.addEventListener("ended",()=>{
+if(repeat==="one"){audio.currentTime=0;audio.play()}
+else if(repeat==="all"){nextSong()}
+else if(currentSong<songs.length-1){loadSong(currentSong+1,true)}
+else{playButton.textContent="▶"}
+});
+
+function formatTime(seconds){
+if(!Number.isFinite(seconds))return "0:00";
+const mins=Math.floor(seconds/60),secs=Math.floor(seconds%60);
+return mins+":"+String(secs).padStart(2,"0");
+}
+
+audio.addEventListener("timeupdate",()=>{
+if(!audio.duration)return;
+progress.value=(audio.currentTime/audio.duration)*100;
+currentTime.textContent=formatTime(audio.currentTime);
+});
+audio.addEventListener("loadedmetadata",()=>{
+duration.textContent=formatTime(audio.duration);
+});
+progress.addEventListener("input",()=>{
+if(audio.duration)audio.currentTime=(progress.value/100)*audio.duration;
+});
+volume.addEventListener("input",()=>{
+audio.volume=Number(volume.value);
+localStorage.setItem("musicVolume",volume.value);
+});
+
+// SAVE LYRICS AUTOMATICALLY
+let lyricsSaveTimer;
+lyricsBox.addEventListener("input",()=>{
+if(!songs.length)return;
+clearTimeout(lyricsSaveTimer);
+lyricsSaveTimer=setTimeout(async()=>{
+songs[currentSong].lyrics=lyricsBox.value;
+await saveSong(songs[currentSong]);
+},300);
+});
+
+// PLAYLIST DISPLAY
+function renderPlaylist(){
+const list=document.getElementById("playlistList");
+list.innerHTML="";
+
+let visibleSongs=songs;
+if(libraryView==="liked")visibleSongs=songs.filter(song=>song.liked);
+
+if(!visibleSongs.length){
+list.textContent=libraryView==="liked"?"No liked songs yet ♡":"Your songs will appear here ♡";
+return;
+}
+
+visibleSongs.forEach(song=>{
+const index=songs.findIndex(item=>item.id===song.id);
+const button=document.createElement("button");
+button.className="playlist-song";
+if(index===currentSong)button.classList.add("current");
+button.textContent=(song.liked?"♥ ":"♫ ")+song.name;
+button.onclick=()=>loadSong(index,true);
+list.appendChild(button);
+});
+}
+
+function setSidebarActive(index){
+document.querySelectorAll(".sidebar-item").forEach((btn,i)=>btn.classList.toggle("active",i===index));
+}
+
+function showLibrary(){
+libraryView="all";
+setSidebarActive(0);
+renderPlaylist();
+}
+
+function showPlaylist(){
+libraryView="playlists";
+setSidebarActive(1);
+renderPlaylistNames();
+}
+
+function showLiked(){
+libraryView="liked";
+setSidebarActive(3);
+renderPlaylist();
+}
+
+function renderPlaylistNames(){
+if(libraryView!=="playlists")return;
+const list=document.getElementById("playlistList");
+list.innerHTML="";
+if(!playlists.length){list.textContent="Create a playlist with the + button ♡";return}
+playlists.forEach(name=>{
+const button=document.createElement("button");
+button.className="playlist-song";
+button.textContent="♡ "+name;
+list.appendChild(button);
+});
+}
+
+function createPlaylist(){
+const name=prompt("What should your playlist be called?");
+if(!name||!name.trim())return;
+playlists.push(name.trim());
+localStorage.setItem("myPlaylists",JSON.stringify(playlists));
+libraryView="playlists";
+setSidebarActive(1);
+renderPlaylistNames();
+}
+
+// SAVE ALBUM COVER
+document.getElementById("coverFile").addEventListener("change",async function(){
+const file=this.files[0];
+if(!file||!file.type.startsWith("image/")){this.value="";return}
+if(!songs.length){
+alert("Please add a song first!");
+this.value="";
+return;
+}
+
+songs[currentSong].cover=file;
+await saveSong(songs[currentSong]);
+makeSongURLs(songs[currentSong]);
+this.value="";
+});
+
+// DOUBLE CLICK SONG TITLE TO LIKE OR UNLIKE
+songTitle.addEventListener("dblclick",async()=>{
+if(!songs.length)return;
+songs[currentSong].liked=!songs[currentSong].liked;
+await saveSong(songs[currentSong]);
+renderPlaylist();
+});
+
+initialiseMusic();
+</script>
+</body>
+</html>
